@@ -1,5 +1,5 @@
 import pygame
-from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED
+from constants import *
 from circleshape import CircleShape
 
 # Player object
@@ -27,6 +27,5 @@ class Player(CircleShape):
 
         if keys[pygame.K_a]:
             self.rotate(-dt)
-
         if keys[pygame.K_d]:
             self.rotate(dt)
