@@ -10,23 +10,24 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    # create containers/groups
+    drawable = pygame.sprite.Group()
+    updatable = pygame.sprite.Group()
+
     # build objects
+    Player.containers = (drawable, updatable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                print("Quitting Astroids!")
                 return
 
-        # update player data
-        player.update(dt)
-
-        # paint the screen
+        updatable.update(dt)
         screen.fill("black")
 
-        # draw the player on the screen
-        player.draw(screen)
+        for obj in drawable:
+            obj.draw(screen)
 
         # the last action loop
         pygame.display.flip()
