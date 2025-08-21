@@ -4,6 +4,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     pygame.init()
@@ -14,14 +15,16 @@ def main():
     dt = 0
 
     # create containers/groups
-    asteroids = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # set containers for objects
     AsteroidField.containers = (updatable)
     Asteroid.containers = (asteroids, drawable, updatable)
     Player.containers = (drawable, updatable)
+    Shot.containers = (drawable, updatable)
 
     # build objects
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
