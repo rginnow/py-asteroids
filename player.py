@@ -31,14 +31,12 @@ class Player(CircleShape):
     def shoot(self):
         if self.shot_timer > 0:
             return None
-        shot = Shot(self.position[0], self.position[1])
-        shot.velocity = pygame.Vector2(0,1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
         self.shot_timer = PLAYER_SHOOT_COOLDOWN
+        shot = Shot(self.position.x, self.position.y)
+        shot.velocity = pygame.Vector2(0,1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
 
     def update(self, dt):
-        if self.shot_timer > 0:
-            self.shot_timer -= dt
-
+        self.shot_timer -= dt
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_a]:
